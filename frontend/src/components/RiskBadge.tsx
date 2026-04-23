@@ -1,34 +1,39 @@
 import React from 'react';
-import { clsx, type ClassValue } from 'clsx';
-import { twMerge } from 'tailwind-merge';
-
-function cn(...inputs: ClassValue[]) {
-  return twMerge(clsx(inputs));
-}
 
 interface RiskBadgeProps {
   score: number;
 }
 
 export const RiskBadge: React.FC<RiskBadgeProps> = ({ score }) => {
-  const getColors = () => {
-    if (score < 30) return 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20';
-    if (score < 70) return 'bg-amber-500/10 text-amber-400 border-amber-500/20';
-    return 'bg-rose-500/10 text-rose-400 border-rose-500/20';
+  const getStyles = () => {
+    if (score < 30) return {
+      color: 'text-emerald-400',
+      bg: 'bg-emerald-500/10',
+      border: 'border-emerald-500/20',
+      label: 'Secure'
+    };
+    if (score < 70) return {
+      color: 'text-amber-400',
+      bg: 'bg-amber-400/10',
+      border: 'border-amber-500/20',
+      label: 'Caution'
+    };
+    return {
+      color: 'text-rose-400',
+      bg: 'bg-rose-500/10',
+      border: 'border-rose-500/20',
+      label: 'Critical'
+    };
   };
 
-  const getLabel = () => {
-    if (score < 30) return 'Low Risk';
-    if (score < 70) return 'Medium Risk';
-    return 'High Risk';
-  };
+  const styles = getStyles();
 
   return (
-    <div className={cn(
-      "px-2.5 py-0.5 rounded-full text-xs font-semibold border",
-      getColors()
-    )}>
-      {getLabel()} ({score})
+    <div className={`px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest border flex items-center gap-2 ${styles.bg} ${styles.color} ${styles.border}`}>
+      <span className={`w-1 h-1 rounded-full bg-current`} />
+      {styles.label}
+      <span className="opacity-40">•</span>
+      {score}%
     </div>
   );
 };

@@ -4,9 +4,9 @@ from typing import List, Optional
 from datetime import datetime
 import uuid
 from sqlalchemy.orm import Session
-from .database import get_db, engine, Base
-from .models import Action, Decision, Policy
-from .risk_engine.evaluator import RiskEvaluator
+from backend.database import get_db, engine, Base
+from backend.models import Action, Decision, Policy
+from backend.risk_engine.evaluator import RiskEvaluator
 from fastapi.middleware.cors import CORSMiddleware
 
 # Initialize Database
@@ -116,7 +116,7 @@ async def get_policies(db: Session = Depends(get_db)):
 
 @app.get("/")
 def read_root():
-    return {"status": "Guardian AI is online 🛡️"}
+    return {"status": "Guardian AI is online"}
 
 if __name__ == "__main__":
     import uvicorn

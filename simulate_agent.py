@@ -39,12 +39,12 @@ ACTIONS = [
 ]
 
 def simulate():
-    print("🚀 Starting Guardian AI Simulation...")
+    print("Starting Guardian AI Simulation...")
     print("Press Ctrl+C to stop.\n")
     
     while True:
         action = random.choice(ACTIONS)
-        print(f"📡 Agent '{action['agent_id']}' attempting: {action['action_type']}")
+        print(f"Agent '{action['agent_id']}' attempting: {action['action_type']}")
         
         try:
             response = requests.post(API_URL, json=action)
@@ -55,12 +55,12 @@ def simulate():
             if decision == "BLOCK": color = "\033[91m" # Red
             elif decision == "APPROVE": color = "\033[93m" # Yellow
             
-            print(f"🛡️ Guardian Decision: {color}{decision}\033[0m")
-            print(f"📄 Reason: {result['reason']}")
+            print(f"Guardian Decision: {color}{decision}\033[0m")
+            print(f"Reason: {result['reason']}")
             print("-" * 50)
             
         except Exception as e:
-            print(f"❌ Error connecting to Guardian AI: {e}")
+            print(f"Error connecting to Guardian AI: {e}")
             print("Make sure the backend is running at http://localhost:8000")
             break
             
